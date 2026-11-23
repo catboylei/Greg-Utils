@@ -68,6 +68,8 @@ steps:
 
       git tag -a "$TAG_NAME" -m "Auto-generated nightly release
 
+      * $(git log -1 --pretty=%s)
+
       Only official releases are tested!"
       git push origin "refs/tags/$TAG_NAME"
 

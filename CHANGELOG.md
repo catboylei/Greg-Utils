@@ -2,11 +2,13 @@
 
 - Custom icons to chat/tab
 - reorganize config ui to have more shit i.e. slot binding meowing etc
-- add auto update prompt pulling from awawa
 - fix gif links showing in awawa (hardcode klipy and discord links)
 - maybe make it so hovering an attachment opens the link
 
 ## [UNRELEASED]
+
+### Added
+- New update notifier and auto-update button
 
 ### Fixed
 - Fixed 1 pixel off on the discord bridge messags (oops)

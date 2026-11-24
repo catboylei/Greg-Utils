@@ -1,5 +1,25 @@
 {
   "nodes": {
+    "kotlin-lsp": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1795121403,
+        "narHash": "sha256-dfJxh6thYrv0vEpKHQQ1gN4zAQMCri9F4GYLqP2AHRA=",
+        "owner": "itsyunaya",
+        "repo": "kotlin-lsp-nix",
+        "rev": "095cf6b58e53709ee138c1bd4329a69155678210",
+        "type": "github"
+      },
+      "original": {
+        "owner": "itsyunaya",
+        "repo": "kotlin-lsp-nix",
+        "type": "github"
+      }
+    },
     "nixpkgs": {
       "locked": {
         "lastModified": 1795234589,
@@ -15,6 +35,7 @@
     },
     "root": {
       "inputs": {
+        "kotlin-lsp": "kotlin-lsp",
         "nixpkgs": "nixpkgs"
       }
     }

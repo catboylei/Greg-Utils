@@ -4,18 +4,21 @@ import io.wispforest.owo.ui.core.OwoUIGraphics
 import io.wispforest.owo.ui.util.NinePatchTexture
 import lei.greg.config.ConfigManager
 import lei.greg.utils.GregFont
+import lei.greg.utils.NerdFonts
 import net.minecraft.client.MinecraftClient
 import net.minecraft.client.font.TextRenderer
 import net.minecraft.client.gui.DrawContext
 import net.minecraft.client.toast.Toast
 import net.minecraft.client.toast.ToastManager
 import net.minecraft.sound.SoundEvents
+import net.minecraft.text.ClickEvent
 import net.minecraft.text.MutableText
 import net.minecraft.text.Style
 import net.minecraft.text.StyleSpriteSource
 import net.minecraft.text.Text
 import net.minecraft.text.TextColor
 import net.minecraft.util.Identifier
+import java.net.URI
 
 private const val DISCORD_ACCENT = 0x5865F2
 
@@ -147,26 +150,44 @@ object Utils {
         }
     }
 
+	fun discordAttachment(name: String, url: String) {
+        val client = MinecraftClient.getInstance()
+		client.execute {
+			var msg = Text.literal("   ").apply {
+				// TODO: style with bg by overlapping shit under every letter :boom:
+				append(NerdFonts.icon(0xf0066))
+				append(Text.literal(" $name").styled {
+					it.withClickEvent(ClickEvent.OpenUrl(URI.create(url)))
+				})
+			}
+			client.inGameHud.chatHud.addMessage(msg)
+		}
+	}
+
     fun discordMessage(type: String, message: String, player: String = "", channel: String = "", simpleIcon: Boolean = false) {
         val client = MinecraftClient.getInstance()
         client.execute {
             var msg = Text.empty()
 
-            if (type == "chat") {
-                if (!ConfigManager.getBool("bridge chat")) return@execute
-                msg = Text.empty()
-                    .append(Text.literal("#$channel ").withColor(0xAAAAAA).styled { it.withItalic(true) })
-                    .append(Text.literal("$player: ").withColor(0x00AAAA))
-                    .append(Text.literal(message).withColor(0x55FFFF))
-            } else if (type == "raid") {
-                if (!ConfigManager.getBool("raid pings")) return@execute
-                client.player?.playSound(SoundEvents.ENTITY_EXPERIENCE_ORB_PICKUP, 1.0f, 1.0f)
-                client.inGameHud.chatHud.addMessage(Text.empty())
-                msg = Text.empty()
-                    .append(Text.literal("RAID ").withColor(0xFF5555).styled { it.withBold(true) })
-                    .append(Text.literal("$player: ").withColor(0xAA00AA))
-                    .append(Text.literal("$message \n").withColor(0xFF55FF))
-            } else return@execute
+			when (type) {
+				"chat" -> {
+					if (!ConfigManager.getBool("bridge chat")) return@execute
+					msg = Text.empty()
+						.append(Text.literal("#$channel ").withColor(0xAAAAAA).styled { it.withItalic(true) })
+						.append(Text.literal("$player: ").withColor(0x00AAAA))
+						.append(Text.literal(message).withColor(0x55FFFF))
+				}
+				"raid" -> {
+					if (!ConfigManager.getBool("raid pings")) return@execute
+					client.player?.playSound(SoundEvents.ENTITY_EXPERIENCE_ORB_PICKUP, 1.0f, 1.0f)
+					client.inGameHud.chatHud.addMessage(Text.empty())
+					msg = Text.empty()
+						.append(Text.literal("RAID ").withColor(0xFF5555).styled { it.withBold(true) })
+						.append(Text.literal("$player: ").withColor(0xAA00AA))
+						.append(Text.literal("$message \n").withColor(0xFF55FF))
+				}
+				else -> return@execute
+			}
 
             client.inGameHud.chatHud.addMessage(Text.empty()
                 .append(if (simpleIcon) characters.badges.DISCORD_SIMPLE else characters.badges.DISCORD)

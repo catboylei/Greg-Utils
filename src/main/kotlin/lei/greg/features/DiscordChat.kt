@@ -34,7 +34,15 @@ object DiscordChat {
                     Utils.discordReplyMessage(it.repliedMessage[1], it.repliedMessage[0])
                     lastWasDiscord = false
                 }
+				val attachments = it.attachments
                 Utils.discordMessage("chat", it.message, it.name, it.channelName, previous)
+				if (attachments.isNotEmpty()) {
+					for (a in attachments) {
+						// TODO: error handling later i cba
+						Utils.discordAttachment(a["name"]!!, a["url"]!!) 
+						lastWasDiscord = false
+					}
+				}
             }
         }
 
